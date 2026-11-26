@@ -101,7 +101,13 @@ class LollipopApp:
         self.brand_font = next(
             (
                 family
-                for family in ("Arial Rounded MT Bold", "Cooper Black", "Segoe UI")
+                for family in (
+                    "Arial Rounded MT Bold",
+                    "Segoe Print",
+                    "Comic Sans MS",
+                    "Cooper Black",
+                    "Segoe UI",
+                )
                 if family in available_fonts
             ),
             "Segoe UI",

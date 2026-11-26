@@ -11,6 +11,7 @@ from PySide6.QtGui import (
     QBrush,
     QColor,
     QFont,
+    QFontDatabase,
     QIcon,
     QPainter,
     QPainterPath,
@@ -398,7 +399,7 @@ class QtLollipopApp(LollipopApp, QMainWindow):
             QFrame#card {{ background: {p['surface']}; border: 1px solid {p['line']}; border-radius: 12px; }}
             QLabel#pageTitle {{ font-size: 17pt; font-weight: 650; color: {p['ink']}; }}
             QLabel#eyebrow {{ color: {p['muted']}; font-size: 9pt; }}
-            QLabel#brand {{ color: {p['accent']}; font-size: 18pt; font-weight: 750; letter-spacing: 1px; }}
+            QLabel#brand {{ color: {p['accent']}; font-size: 20pt; font-weight: 800; letter-spacing: 2px; }}
             QLabel#muted {{ color: {p['muted']}; }}
             QPushButton {{
                 background: {p['surface']}; border: 1px solid {p['line']};
@@ -507,6 +508,24 @@ class QtLollipopApp(LollipopApp, QMainWindow):
         title_box.setSpacing(1)
         brand = QLabel("LOLLIPOP")
         brand.setObjectName("brand")
+        brand_font = QFont(
+            next(
+                (
+                    family
+                    for family in (
+                        "Arial Rounded MT Bold",
+                        "Segoe Print",
+                        "Comic Sans MS",
+                        "Segoe UI",
+                    )
+                    if family in set(QFontDatabase.families())
+                ),
+                "Segoe UI",
+            ),
+            20,
+            QFont.Weight.ExtraBold,
+        )
+        brand.setFont(brand_font)
         title_box.addWidget(brand)
         subtitle = QLabel(self._t("Gestione archivio Discord"))
         subtitle.setObjectName("eyebrow")
