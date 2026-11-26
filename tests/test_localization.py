@@ -10,7 +10,7 @@ class LocalizationTests(unittest.TestCase):
             "Downloading: report.pdf",
         )
 
-    def test_italian_is_the_default_language(self) -> None:
+    def test_italian_translation_is_available(self) -> None:
         self.assertEqual(translate("Pronto", "it"), "Pronto")
 
     def test_folder_actions_have_english_labels(self) -> None:

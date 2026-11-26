@@ -89,7 +89,7 @@ class LollipopApp:
         try:
             self.language = self.settings_store.load_language()
         except RuntimeError as error:
-            self.language = "it"
+            self.language = "en"
             messagebox.showerror(
                 self._t("Impostazioni lingua"),
                 self._translate_detail(str(error)),

@@ -112,7 +112,7 @@ class SettingsStore:
 
     def load_language(self) -> str:
         if not self.language_path.exists():
-            return "it"
+            return "en"
         try:
             data = json.loads(self.language_path.read_text(encoding="utf-8"))
             language = data["language"]

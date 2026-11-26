@@ -32,7 +32,7 @@ class LanguagePreferenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             store = SettingsStore(Path(directory) / "settings.json")
 
-            self.assertEqual(store.load_language(), "it")
+            self.assertEqual(store.load_language(), "en")
             store.save_language("en")
 
             self.assertEqual(store.load_language(), "en")

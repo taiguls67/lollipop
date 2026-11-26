@@ -88,15 +88,15 @@ class QtUiTests(unittest.TestCase):
             "Lollipop - Discord file manager",
         )
 
-        self.window.change_language("English")
+        self.window.change_language("Español")
         self.application.processEvents()
 
-        self.assertEqual(self.window.language, "en")
+        self.assertEqual(self.window.language, "es")
         self.assertEqual(
             self.window.windowTitle(),
             "Lollipop - Discord file manager",
         )
-        self.assertEqual(self.window.tabs.tabText(0), "Archive")
+        self.assertEqual(self.window.tabs.tabText(0), "Archivo")
         self.assertEqual(self.window.search_edit.text(), "annual report")
         self.assertIsNot(self.window.search_timer, old_timer)
 
@@ -115,7 +115,7 @@ class QtUiTests(unittest.TestCase):
         language_menu = next(
             action.menu()
             for action in self.window.menuBar().actions()
-            if action.text() == "Lingua"
+            if action.text() == "Language"
         )
         languages = [action.text() for action in language_menu.actions()]
         self.assertEqual(

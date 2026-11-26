@@ -314,7 +314,7 @@ class QtLollipopApp(LollipopApp, QMainWindow):
         try:
             self.language = self.settings_store.load_language()
         except RuntimeError as error:
-            self.language = "it"
+            self.language = "en"
             self._show_error("Impostazioni lingua", self._translate_detail(str(error)))
 
         self.archive = Archive()
